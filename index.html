@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Solver - CSP Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧩 Sudoku Solver - CSP Visualizer</h1>
+            <p class="subtitle">Constraint Satisfaction Problem Demonstration</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sudoku Grid -->
+            <div class="sudoku-section">
+                <div class="sudoku-grid" id="sudokuGrid"></div>
+                
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <span class="stat-label">Steps:</span>
+                        <span class="stat-value" id="stepsCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Backtracks:</span>
+                        <span class="stat-value" id="backtrackCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time:</span>
+                        <span class="stat-value" id="timeElapsed">0ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="control-section">
+                    <h3>📋 Sample Puzzles</h3>
+                    <button class="btn btn-puzzle" onclick="loadPuzzle('easy')">Easy</button>
+                    <button class="btn btn-puzzle" onclick="loadPuzzle('medium')">Medium</button>
+                    <button class="btn btn-puzzle" onclick="loadPuzzle('hard')">Hard</button>
+                    <button class="btn btn-puzzle" onclick="loadPuzzle('expert')">Expert</button>
+                </div>
+
+                <div class="control-section">
+                    <h3>🤖 Solving Algorithm</h3>
+                    <div class="algorithm-options">
+                        <label class="radio-label">
+                            <input type="radio" name="algorithm" value="backtracking" checked>
+                            <span>Naive Backtracking</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="algorithm" value="constraint">
+                            <span>Constraint Propagation</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="algorithm" value="mrv">
+                            <span>MRV + Forward Checking</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>⚡ Visualization Speed</h3>
+                    <input type="range" id="speedSlider" min="1" max="100" value="50" class="slider">
+                    <div class="speed-labels">
+                        <span>Slow</span>
+                        <span>Fast</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>🎮 Controls</h3>
+                    <button class="btn btn-primary" onclick="solveSudoku()">
+                        ▶️ Solve with Visualization
+                    </button>
+                    <button class="btn btn-success" onclick="solveInstant()">
+                        ⚡ Solve Instantly
+                    </button>
+                    <button class="btn btn-warning" onclick="clearBoard()">
+                        🗑️ Clear Board
+                    </button>
+                    <button class="btn btn-danger" onclick="resetBoard()">
+                        🔄 Reset to Original
+                    </button>
+                </div>
+
+                <div class="control-section">
+                    <h3>ℹ️ Algorithm Info</h3>
+                    <div class="info-box" id="algoInfo">
+                        <strong>Naive Backtracking:</strong> Tries values 1-9 sequentially, backtracks on conflicts. Simple but slower.
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <h4>Color Legend:</h4>
+                    <div class="legend-item">
+                        <span class="color-box original"></span>
+                        <span>Original Clue</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-box trying"></span>
+                        <span>Currently Trying</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-box correct"></span>
+                        <span>Placed Correctly</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-box backtrack"></span>
+                        <span>Backtracking</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="color-box conflict"></span>
+                        <span>Constraint Violation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
